@@ -1,5 +1,9 @@
 # SfChart.UpdateBitmapSeries: "Cannot call this method while the image is unlocked"
 
+> **Status: fixed in Syncfusion.SfChart.WPF 35.2.15.** With 35.2.15 the sample runs without exceptions (verified
+> with 20 s and 90 s runs); with 35.1.46 it still shows the exception within seconds. The sample intentionally keeps
+> referencing 35.1.46 so that the issue can still be reproduced.
+
 `SfChart.UpdateBitmapSeries` throws an `InvalidOperationException` when the chart's bitmap is replaced while
 `WriteableBitmap.Lock()` waits for the render thread. It is the same pattern that was fixed in `SfChart.ClearBuffer`
 in 35.1.46.
